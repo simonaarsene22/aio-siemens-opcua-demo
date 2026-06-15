@@ -1,0 +1,59 @@
+# ============================================================
+# Asset: Siemens IE CNC Machine
+#
+# Maps OPC UA node IDs (from the information model in nodesets/)
+# to named MQTT datapoints published by AIO's OPC UA Connector.
+#
+# Published MQTT topic:
+#   azure-iot-operations/data/siemens-ie-cnc/channel-telemetry
+#
+# Node IDs correspond to namespace http://siemens.com/ie/cnc/demo/
+# registered as ns=2 at runtime. In production, these node IDs come
+# directly from TIA Portal's exported NodeSet2 or SINUMERIK Operate's
+# built-in OPC UA server (which follows OPC 40501).
+# ============================================================
+apiVersion: deviceregistry.microsoft.com/v1
+kind: Asset
+metadata:
+  name: siemens-ie-cnc
+  namespace: azure-iot-operations
+spec:
+  assetEndpointProfileRef: siemens-ie-cnc-endpoint
+  displayName: "Siemens IE CNC Machine"
+  description: >
+    CNC machine telemetry via OPC UA. Information model aligned with
+    OPC 40501 (OPC UA for CNC Systems). Namespace:
+    http://siemens.com/ie/cnc/demo/
+  datasets:
+    - name: channel-telemetry
+      topic:
+        path: azure-iot-operations/data/siemens-ie-cnc/channel-telemetry
+        retain: Never
+      dataPoints:
+        # ── Spindle & feed (OPC 40501: CncSpindleType / CncChannelType) ──
+        - dataSource: "ns=2;s=CNC-001.Channel.SpindleSpeed_RPM"
+          name: SpindleSpeed_RPM
+
+        - dataSource: "ns=2;s=CNC-001.Channel.FeedRate_mm_min"
+          name: FeedRate_mm_min
+
+        # ── Thermal (Siemens IE custom node — not in base OPC 40501) ─────
+        - dataSource: "ns=2;s=CNC-001.Channel.ToolTemperature_C"
+          name: ToolTemperature_C
+
+        # ── Effectiveness & fault state ───────────────────────────────────
+        - dataSource: "ns=2;s=CNC-001.Channel.OEE_Pct"
+          name: OEE_Pct
+
+        - dataSource: "ns=2;s=CNC-001.Channel.FaultCode"
+          name: FaultCode
+
+        - dataSource: "ns=2;s=CNC-001.Channel.RunningStatus"
+          name: RunningStatus
+
+        - dataSource: "ns=2;s=CNC-001.Channel.PartCount"
+          name: PartCount
+
+        # ── Demo observability (not in production information model) ──────
+        - dataSource: "ns=2;s=CNC-001.DemoPhase"
+          name: DemoPhase

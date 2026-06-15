@@ -1,0 +1,20 @@
+# ============================================================
+# DataflowEndpoint: Azure Event Hubs (Kafka protocol over TLS)
+#
+# <EH_NAMESPACE> is substituted by scripts/05-apply-k8s.sh
+# Do not apply this file directly — use the script.
+# ============================================================
+apiVersion: dataflows.iotoperations.azure.com/v1
+kind: DataflowEndpoint
+metadata:
+  name: eventhub-endpoint
+  namespace: azure-iot-operations
+spec:
+  endpointType: Kafka
+  kafkaSettings:
+    host: <EH_NAMESPACE>.servicebus.windows.net:9093
+    authentication:
+      method: SystemAssignedManagedIdentity
+      systemAssignedManagedIdentitySettings: {}
+    tls:
+      mode: Enabled

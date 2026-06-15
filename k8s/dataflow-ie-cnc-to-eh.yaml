@@ -1,0 +1,29 @@
+# ============================================================
+# Dataflow: AIO MQTT → Azure Event Hub
+#
+# Source: MQTT topic published by the OPC UA Connector when it
+#   reads the Siemens IE CNC asset (see asset-ie-cnc.yaml).
+# Destination: Event Hub "cnc-telemetry" via Kafka/TLS.
+#
+# Apply after: asset-endpoint-ie-cnc.yaml, asset-ie-cnc.yaml,
+#              dataflow-endpoint-eh.yaml
+# ============================================================
+apiVersion: dataflows.iotoperations.azure.com/v1
+kind: Dataflow
+metadata:
+  name: siemens-ie-cnc-to-eh
+  namespace: azure-iot-operations
+spec:
+  profileRef: default
+  mode: Enabled
+  operations:
+    - operationType: Source
+      sourceSettings:
+        endpointRef: default
+        dataSources:
+          - "azure-iot-operations/data/siemens-ie-cnc/channel-telemetry"
+
+    - operationType: Destination
+      destinationSettings:
+        endpointRef: eventhub-endpoint
+        dataDestination: cnc-telemetry

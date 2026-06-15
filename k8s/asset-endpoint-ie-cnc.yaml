@@ -1,0 +1,20 @@
+# ============================================================
+# AssetEndpointProfile: Siemens IE OPC UA endpoint
+#
+# <NODE_IP> is substituted by scripts/05-apply-k8s.sh at deploy time.
+# Do not apply this file directly — use the script.
+#
+# This tells AIO's OPC UA Connector where to find the OPC UA server
+# exposed by the Siemens Industrial Edge OPC UA Connector app.
+# Authentication: Anonymous (demo only — use X.509 in production).
+# ============================================================
+apiVersion: deviceregistry.microsoft.com/v1
+kind: AssetEndpointProfile
+metadata:
+  name: siemens-ie-cnc-endpoint
+  namespace: azure-iot-operations
+spec:
+  targetAddress: opc.tcp://<NODE_IP>:4840/siemens/ie/cnc/
+  endpointProfileType: Microsoft.OpcUa
+  authentication:
+    method: Anonymous
